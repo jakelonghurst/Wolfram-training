@@ -1,0 +1,760 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest *)
+(*NotebookOptionsPosition[      6,    200]*)
+(*NotebookOutlinePosition[      7,    210]*)
+(*  CellTagsIndexPosition[      8,    220]*)
+(*WindowFrame->Normal*)
+
+Notebook[{
+
+(* ============================================================ *)
+(*  TITLE & INTRODUCTION                                         *)
+(* ============================================================ *)
+
+Cell["\<\
+Introduction to Mathematica Programming\
+\>", "Title",
+ CellChangeTimes->{{3.9, 3.9}},
+ FontSize->36,
+ FontWeight->"Bold",
+ FontColor->RGBColor[0.13, 0.29, 0.53]],
+
+Cell["\<\
+A hands-on, interactive guide to writing code in Mathematica / Wolfram Language.\
+\>", "Subtitle"],
+
+Cell["\<\
+How to use this notebook:
+\[Bullet] Click any code cell and press SHIFT+ENTER to evaluate it.
+\[Bullet] Modify examples and re-run them to experiment.
+\[Bullet] Read the text cells for explanations before running code.
+\>", "Text",
+ Background->RGBColor[0.95, 0.97, 1.0]],
+
+(* ============================================================ *)
+(*  SECTION 1 – BASICS                                           *)
+(* ============================================================ *)
+
+Cell["1. The Basics", "Chapter",
+ FontColor->RGBColor[0.13, 0.29, 0.53]],
+
+Cell["1.1  Arithmetic & Simple Expressions", "Section"],
+
+Cell["\<\
+Mathematica evaluates expressions when you press SHIFT+ENTER.\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{"2", "+", "3"}]], "Input",
+ CellLabel->"In[1]:="],
+
+Cell[BoxData[
+ RowBox[{"10", "-", "4", "*", "2"}]], "Input",
+ CellLabel->"In[2]:="],
+
+Cell[BoxData[
+ RowBox[{"2", "^", "10"}]], "Input",
+ CellLabel->"In[3]:="],
+
+Cell[BoxData[
+ RowBox[{"Sqrt", "[", "144", "]"}]], "Input",
+ CellLabel->"In[4]:="],
+
+Cell["\<\
+Mathematica keeps results exact by default. Use N[] to get a decimal approximation.\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{"N", "[", 
+  RowBox[{"Sqrt", "[", "2", "]"}], "]"}]], "Input",
+ CellLabel->"In[5]:="],
+
+Cell[BoxData[
+ RowBox[{"N", "[", 
+  RowBox[{"Pi", ",", "50"}], "]"}]], "Input",
+ CellLabel->"In[6]:="],
+
+Cell["1.2  Built-in Constants", "Section"],
+
+Cell["\<\
+Mathematica has many mathematical constants built in. Note that all built-in symbols start with a capital letter.\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"Pi", ",", "E", ",", "Infinity", ",", "GoldenRatio", ",", "Degree"}], 
+  "}"}]], "Input",
+ CellLabel->"In[7]:="],
+
+Cell["1.3  Variables & Assignment", "Section"],
+
+Cell["\<\
+Use = to assign a value to a variable. Clear[] removes the assignment.\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{"x", "=", "5"}]], "Input",
+ CellLabel->"In[8]:="],
+
+Cell[BoxData[
+ RowBox[{"y", "=", "3"}]], "Input",
+ CellLabel->"In[9]:="],
+
+Cell[BoxData[
+ RowBox[{"x", "*", "y", "+", "x"}]], "Input",
+ CellLabel->"In[10]:="],
+
+Cell[BoxData[
+ RowBox[{"Clear", "[", 
+  RowBox[{"x", ",", "y"}], "]"}]], "Input",
+ CellLabel->"In[11]:="],
+
+(* ============================================================ *)
+(*  SECTION 2 – LISTS                                            *)
+(* ============================================================ *)
+
+Cell["2. Lists", "Chapter",
+ FontColor->RGBColor[0.13, 0.29, 0.53]],
+
+Cell["\<\
+Lists are one of the most fundamental data structures in Mathematica. They are enclosed in curly braces { }.\
+\>", "Text"],
+
+Cell["2.1  Creating Lists", "Section"],
+
+Cell[BoxData[
+ RowBox[{"myList", "=", 
+  RowBox[{"{", 
+   RowBox[{"1", ",", "2", ",", "3", ",", "4", ",", "5"}], "}"}]}]], "Input",
+ CellLabel->"In[12]:="],
+
+Cell[BoxData[
+ RowBox[{"Range", "[", "10", "]"}]], "Input",
+ CellLabel->"In[13]:="],
+
+Cell[BoxData[
+ RowBox[{"Range", "[", 
+  RowBox[{"2", ",", "20", ",", "2"}], "]"}]], "Input",
+ CellLabel->"In[14]:="],
+
+Cell["2.2  Accessing List Elements", "Section"],
+
+Cell["\<\
+Indexing in Mathematica starts at 1 (not 0).\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{"myList", "[", 
+  RowBox[{"[", "1", "]"}], "]"}]], "Input",
+ CellLabel->"In[15]:="],
+
+Cell[BoxData[
+ RowBox[{"myList", "[", 
+  RowBox[{"[", 
+   RowBox[{"2", ";;", "4"}], "]"}], "]"}]], "Input",
+ CellLabel->"In[16]:="],
+
+Cell[BoxData[
+ RowBox[{"myList", "[", 
+  RowBox[{"[", 
+   RowBox[{"-", "1"}], "]"}], "]"}]], "Input",
+ CellLabel->"In[17]:="],
+
+Cell["2.3  List Operations", "Section"],
+
+Cell[BoxData[
+ RowBox[{"Length", "[", "myList", "]"}]], "Input",
+ CellLabel->"In[18]:="],
+
+Cell[BoxData[
+ RowBox[{"Total", "[", "myList", "]"}]], "Input",
+ CellLabel->"In[19]:="],
+
+Cell[BoxData[
+ RowBox[{"Mean", "[", "myList", "]"}]], "Input",
+ CellLabel->"In[20]:="],
+
+Cell[BoxData[
+ RowBox[{"Sort", "[", 
+  RowBox[{"{", 
+   RowBox[{"5", ",", "3", ",", "8", ",", "1", ",", "9", ",", "2"}], "}"}], 
+  "]"}]], "Input",
+ CellLabel->"In[21]:="],
+
+Cell[BoxData[
+ RowBox[{"Reverse", "[", "myList", "]"}]], "Input",
+ CellLabel->"In[22]:="],
+
+Cell[BoxData[
+ RowBox[{"Append", "[", 
+  RowBox[{"myList", ",", "99"}], "]"}]], "Input",
+ CellLabel->"In[23]:="],
+
+(* ============================================================ *)
+(*  SECTION 3 – FUNCTIONS                                        *)
+(* ============================================================ *)
+
+Cell["3. Defining Functions", "Chapter",
+ FontColor->RGBColor[0.13, 0.29, 0.53]],
+
+Cell["\<\
+Functions in Mathematica use the pattern  f[x_] := ...
+The underscore _ after the argument name marks it as a pattern variable.\
+\>", "Text"],
+
+Cell["3.1  Basic Function Definition", "Section"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"square", "[", "x_", "]"}], ":=", 
+  RowBox[{"x", "^", "2"}]}]], "Input",
+ CellLabel->"In[24]:="],
+
+Cell[BoxData[
+ RowBox[{"square", "[", "7", "]"}]], "Input",
+ CellLabel->"In[25]:="],
+
+Cell[BoxData[
+ RowBox[{"square", "[", 
+  RowBox[{"{", 
+   RowBox[{"1", ",", "2", ",", "3", ",", "4"}], "}"}], "]"}]], "Input",
+ CellLabel->"In[26]:="],
+
+Cell["3.2  Multi-argument Functions", "Section"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"hypotenuse", "[", 
+   RowBox[{"a_", ",", "b_"}], "]"}], ":=", 
+  RowBox[{"Sqrt", "[", 
+   RowBox[{
+    RowBox[{"a", "^", "2"}], "+", 
+    RowBox[{"b", "^", "2"}]}], "]"}]}]], "Input",
+ CellLabel->"In[27]:="],
+
+Cell[BoxData[
+ RowBox[{"hypotenuse", "[", 
+  RowBox[{"3", ",", "4"}], "]"}]], "Input",
+ CellLabel->"In[28]:="],
+
+Cell["3.3  Anonymous Functions (Pure Functions)", "Section"],
+
+Cell["\<\
+Use # for the argument and & to close the function. These are handy for short, one-off operations.\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"#", "^", "2"}], "&"}]], "Input",
+ CellLabel->"In[29]:="],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"#", "^", "2"}], "&"}], "[", "5", "]"}]], "Input",
+ CellLabel->"In[30]:="],
+
+Cell[BoxData[
+ RowBox[{"Map", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"#", "^", "2"}], "&"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"1", ",", "2", ",", "3", ",", "4", ",", "5"}], "}"}]}], 
+  "]"}]], "Input",
+ CellLabel->"In[31]:="],
+
+(* ============================================================ *)
+(*  SECTION 4 – CONTROL FLOW                                     *)
+(* ============================================================ *)
+
+Cell["4. Control Flow", "Chapter",
+ FontColor->RGBColor[0.13, 0.29, 0.53]],
+
+Cell["4.1  If / Which / Switch", "Section"],
+
+Cell[BoxData[
+ RowBox[{"If", "[", 
+  RowBox[{
+   RowBox[{"5", ">", "3"}], ",", 
+   "\"\<Five is greater\>\"", ",", 
+   "\"\<Three is greater\>\""}], "]"}]], "Input",
+ CellLabel->"In[32]:="],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"classify", "[", "n_", "]"}], ":=", 
+  RowBox[{"Which", "[", 
+   RowBox[{
+    RowBox[{"n", "<", "0"}], ",", "\"\<Negative\>\"", ",", 
+    RowBox[{"n", "==", "0"}], ",", "\"\<Zero\>\"", ",", 
+    RowBox[{"n", ">", "0"}], ",", "\"\<Positive\>\""}], "]"}]}]], "Input",
+ CellLabel->"In[33]:="],
+
+Cell[BoxData[
+ RowBox[{"classify", "/@", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"-", "3"}], ",", "0", ",", "7"}], "}"}]}]], "Input",
+ CellLabel->"In[34]:="],
+
+Cell["4.2  Do / While / For Loops", "Section"],
+
+Cell["\<\
+Explicit loops exist in Mathematica, but functional approaches (Map, Table, etc.) are usually preferred.\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{"Do", "[", 
+  RowBox[{
+   RowBox[{"Print", "[", 
+    RowBox[{"\"\<Iteration: \>\"", "<>", 
+     RowBox[{"ToString", "[", "i", "]"}]}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "1", ",", "5"}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[35]:="],
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"i", "^", "2"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "1", ",", "10"}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[36]:="],
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"i", ",", "j"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"i", ",", "1", ",", "3"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"j", ",", "1", ",", "3"}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[37]:="],
+
+(* ============================================================ *)
+(*  SECTION 5 – FUNCTIONAL PROGRAMMING                           *)
+(* ============================================================ *)
+
+Cell["5. Functional Programming", "Chapter",
+ FontColor->RGBColor[0.13, 0.29, 0.53]],
+
+Cell["\<\
+Mathematica excels at functional programming. The key higher-order functions are Map, Select, Fold, and Nest.\
+\>", "Text"],
+
+Cell["5.1  Map  (/@)", "Section"],
+
+Cell[BoxData[
+ RowBox[{"Map", "[", 
+  RowBox[{"Sqrt", ",", 
+   RowBox[{"{", 
+    RowBox[{"1", ",", "4", ",", "9", ",", "16", ",", "25"}], "}"}]}], 
+  "]"}]], "Input",
+ CellLabel->"In[38]:="],
+
+Cell[BoxData[
+ RowBox[{"Sqrt", "/@", 
+  RowBox[{"{", 
+   RowBox[{"1", ",", "4", ",", "9", ",", "16", ",", "25"}], "}"}]}]], "Input",
+ CellLabel->"In[39]:="],
+
+Cell["5.2  Select", "Section"],
+
+Cell[BoxData[
+ RowBox[{"Select", "[", 
+  RowBox[{
+   RowBox[{"Range", "[", "20", "]"}], ",", "EvenQ"}], "]"}]], "Input",
+ CellLabel->"In[40]:="],
+
+Cell[BoxData[
+ RowBox[{"Select", "[", 
+  RowBox[{
+   RowBox[{"Range", "[", "50", "]"}], ",", "PrimeQ"}], "]"}]], "Input",
+ CellLabel->"In[41]:="],
+
+Cell["5.3  Fold", "Section"],
+
+Cell["\<\
+Fold applies a function cumulatively, like a running total.\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{"Fold", "[", 
+  RowBox[{"Plus", ",", "0", ",", 
+   RowBox[{"{", 
+    RowBox[{"1", ",", "2", ",", "3", ",", "4", ",", "5"}], "}"}]}], 
+  "]"}]], "Input",
+ CellLabel->"In[42]:="],
+
+Cell["5.4  Nest", "Section"],
+
+Cell["\<\
+Nest applies a function n times to a starting value.\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{"Nest", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"#", "*", "2"}], "&"}], ",", "1", ",", "8"}], "]"}]], "Input",
+ CellLabel->"In[43]:="],
+
+Cell[BoxData[
+ RowBox[{"NestList", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"#", "*", "2"}], "&"}], ",", "1", ",", "8"}], "]"}]], "Input",
+ CellLabel->"In[44]:="],
+
+(* ============================================================ *)
+(*  SECTION 6 – PLOTTING & VISUALISATION                         *)
+(* ============================================================ *)
+
+Cell["6. Plotting & Visualisation", "Chapter",
+ FontColor->RGBColor[0.13, 0.29, 0.53]],
+
+Cell["6.1  Basic 2D Plot", "Section"],
+
+Cell[BoxData[
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"Sin", "[", "x", "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", "0", ",", 
+     RowBox[{"2", " ", "Pi"}]}], "}"}], ",", 
+   RowBox[{"PlotLabel", "->", "\"\<Sine Wave\>\""}], ",", 
+   RowBox[{"AxesLabel", "->", 
+    RowBox[{"{", 
+     RowBox[{"\"\<x\>\"", ",", "\"\<sin(x)\>\""}], "}"}]}]}], "]"}]], "Input",
+ CellLabel->"In[45]:="],
+
+Cell["6.2  Multiple Functions", "Section"],
+
+Cell[BoxData[
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"Sin", "[", "x", "]"}], ",", 
+     RowBox[{"Cos", "[", "x", "]"}], ",", 
+     RowBox[{"Tan", "[", "x", "]"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", 
+     RowBox[{"-", "Pi"}], ",", "Pi"}], "}"}], ",", 
+   RowBox[{"PlotRange", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"-", "2"}], ",", "2"}], "}"}]}], ",", 
+   RowBox[{"PlotLegends", "->", 
+    RowBox[{"{", 
+     RowBox[{"\"\<sin\>\"", ",", "\"\<cos\>\"", ",", "\"\<tan\>\""}], "}"}]}]}],
+   "]"}]], "Input",
+ CellLabel->"In[46]:="],
+
+Cell["6.3  3D Plot", "Section"],
+
+Cell[BoxData[
+ RowBox[{"Plot3D", "[", 
+  RowBox[{
+   RowBox[{"Sin", "[", 
+    RowBox[{"x", "*", "y"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", 
+     RowBox[{"-", "Pi"}], ",", "Pi"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"y", ",", 
+     RowBox[{"-", "Pi"}], ",", "Pi"}], "}"}], ",", 
+   RowBox[{"ColorFunction", "->", "\"\<Rainbow\>\""}], ",", 
+   RowBox[{"PlotLabel", "->", "\"\<sin(x\[CenterDot]y)\>\""}]}], 
+  "]"}]], "Input",
+ CellLabel->"In[47]:="],
+
+Cell["6.4  List Plot", "Section"],
+
+Cell[BoxData[
+ RowBox[{"ListPlot", "[", 
+  RowBox[{
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"i", ",", 
+       RowBox[{"i", "^", "2"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", "1", ",", "15"}], "}"}]}], "]"}], ",", 
+   RowBox[{"PlotStyle", "->", 
+    RowBox[{"PointSize", "[", "Large", "]"}]}], ",", 
+   RowBox[{"PlotLabel", "->", "\"\<i vs i\[Squared]\>\""}]}], "]"}]], "Input",
+ CellLabel->"In[48]:="],
+
+(* ============================================================ *)
+(*  SECTION 7 – SYMBOLIC MATHS                                   *)
+(* ============================================================ *)
+
+Cell["7. Symbolic Mathematics", "Chapter",
+ FontColor->RGBColor[0.13, 0.29, 0.53]],
+
+Cell["7.1  Algebra", "Section"],
+
+Cell[BoxData[
+ RowBox[{"Expand", "[", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"x", "+", "y"}], ")"}], "^", "4"}], "]"}]], "Input",
+ CellLabel->"In[49]:="],
+
+Cell[BoxData[
+ RowBox[{"Factor", "[", 
+  RowBox[{
+   RowBox[{"x", "^", "2"}], "-", 
+   RowBox[{"5", "x"}], "+", "6"}], "]"}]], "Input",
+ CellLabel->"In[50]:="],
+
+Cell[BoxData[
+ RowBox[{"Simplify", "[", 
+  RowBox[{
+   RowBox[{"Sin", "[", "x", "]"}], "^", "2"}], "]"}]], "Input",
+ CellLabel->"In[51]:="],
+
+Cell["7.2  Solving Equations", "Section"],
+
+Cell[BoxData[
+ RowBox[{"Solve", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"x", "^", "2"}], "-", 
+     RowBox[{"5", "x"}], "+", "6"}], "==", "0"}], ",", "x"}], "]"}]], "Input",
+ CellLabel->"In[52]:="],
+
+Cell[BoxData[
+ RowBox[{"Solve", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"2", "x"}], "+", "y", "-", "z"}], "==", "1"}], "}"}], 
+   "\n", "  (* Add more equations to your system here *)", 
+   ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", "y", ",", "z"}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[53]:="],
+
+Cell["7.3  Calculus", "Section"],
+
+Cell[BoxData[
+ RowBox[{"D", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"x", "^", "3"}], "+", 
+    RowBox[{"2", 
+     RowBox[{"x", "^", "2"}]}], "+", "x"}], ",", "x"}], "]"}]], "Input",
+ CellLabel->"In[54]:="],
+
+Cell[BoxData[
+ RowBox[{"Integrate", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"x", "^", "2"}], "+", 
+    RowBox[{"Sin", "[", "x", "]"}]}], ",", "x"}], "]"}]], "Input",
+ CellLabel->"In[55]:="],
+
+Cell[BoxData[
+ RowBox[{"Integrate", "[", 
+  RowBox[{
+   RowBox[{"x", "^", "2"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", "0", ",", "1"}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[56]:="],
+
+Cell[BoxData[
+ RowBox[{"Limit", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"Sin", "[", "x", "]"}], "/", "x"}], ",", 
+   RowBox[{"x", "->", "0"}]}], "]"}]], "Input",
+ CellLabel->"In[57]:="],
+
+(* ============================================================ *)
+(*  SECTION 8 – STRINGS                                          *)
+(* ============================================================ *)
+
+Cell["8. Working with Strings", "Chapter",
+ FontColor->RGBColor[0.13, 0.29, 0.53]],
+
+Cell[BoxData[
+ RowBox[{"greeting", "=", "\"\<Hello, World!\>\""}]], "Input",
+ CellLabel->"In[58]:="],
+
+Cell[BoxData[
+ RowBox[{"StringLength", "[", "greeting", "]"}]], "Input",
+ CellLabel->"In[59]:="],
+
+Cell[BoxData[
+ RowBox[{"ToUpperCase", "[", "greeting", "]"}]], "Input",
+ CellLabel->"In[60]:="],
+
+Cell[BoxData[
+ RowBox[{"StringJoin", "[", 
+  RowBox[{
+   "\"\<Wolfram\>\"", ",", "\"\< \>\"", ",", "\"\<Language\>\""}], 
+  "]"}]], "Input",
+ CellLabel->"In[61]:="],
+
+Cell[BoxData[
+ RowBox[{"StringSplit", "[", 
+  RowBox[{"\"\<one two three four\>\""}], "]"}]], "Input",
+ CellLabel->"In[62]:="],
+
+Cell[BoxData[
+ RowBox[{"StringReplace", "[", 
+  RowBox[{
+   "\"\<Hello, World!\>\"", ",", 
+   RowBox[{"\"\<World\>\"", "->", "\"\<Mathematica\>\""}]}], "]"}]], "Input",
+ CellLabel->"In[63]:="],
+
+(* ============================================================ *)
+(*  SECTION 9 – PRACTICAL EXAMPLE: FIBONACCI                     *)
+(* ============================================================ *)
+
+Cell["9. Putting It Together: Fibonacci Sequence", "Chapter",
+ FontColor->RGBColor[0.13, 0.29, 0.53]],
+
+Cell["\<\
+Here we build the Fibonacci sequence three different ways to illustrate different Mathematica styles.\
+\>", "Text"],
+
+Cell["9.1  Using the built-in function", "Section"],
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"Fibonacci", "[", "n", "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"n", ",", "0", ",", "15"}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[64]:="],
+
+Cell["9.2  Recursive definition with memoisation", "Section"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"fib", "[", "0", "]"}], "=", "0"}], ";", 
+  RowBox[{
+   RowBox[{"fib", "[", "1", "]"}], "=", "1"}], ";", "\n",
+  RowBox[{
+   RowBox[{"fib", "[", "n_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"fib", "[", "n", "]"}], "=", 
+    RowBox[{
+     RowBox[{"fib", "[", 
+      RowBox[{"n", "-", "1"}], "]"}], "+", 
+     RowBox[{"fib", "[", 
+      RowBox[{"n", "-", "2"}], "]"}]}]}]}]}]], "Input",
+ CellLabel->"In[65]:="],
+
+Cell[BoxData[
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"fib", "[", "n", "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"n", ",", "0", ",", "15"}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[66]:="],
+
+Cell["9.3  Using NestList", "Section"],
+
+Cell[BoxData[
+ RowBox[{"fibs", "=", 
+  RowBox[{
+   RowBox[{"NestList", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"#", "[", 
+         RowBox[{"[", "2", "]"}], "]"}], ",", 
+        RowBox[{
+         RowBox[{"#", "[", 
+          RowBox[{"[", "1", "]"}], "]"}], "+", 
+         RowBox[{"#", "[", 
+          RowBox[{"[", "2", "]"}], "]"}]}]}], "}"}], "&"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "1"}], "}"}], ",", "14"}], "]"}], "[", 
+   RowBox[{"[", 
+    RowBox[{"All", ",", "1"}], "]"}], "]"}]}]], "Input",
+ CellLabel->"In[67]:="],
+
+Cell["9.4  Plot the Fibonacci numbers", "Section"],
+
+Cell[BoxData[
+ RowBox[{"ListPlot", "[", 
+  RowBox[{"fibs", ",", 
+   RowBox[{"PlotLabel", "->", "\"\<Fibonacci Sequence\>\""}], ",", 
+   RowBox[{"AxesLabel", "->", 
+    RowBox[{"{", 
+     RowBox[{"\"\<n\>\"", ",", "\"\<F(n)\>\""}], "}"}]}], ",", 
+   RowBox[{"Joined", "->", "True"}], ",", 
+   RowBox[{"PlotMarkers", "->", "Automatic"}]}], "]"}]], "Input",
+ CellLabel->"In[68]:="],
+
+(* ============================================================ *)
+(*  SECTION 10 – TIPS & NEXT STEPS                               *)
+(* ============================================================ *)
+
+Cell["10. Tips & Next Steps", "Chapter",
+ FontColor->RGBColor[0.13, 0.29, 0.53]],
+
+Cell["\<\
+Key tips for writing good Mathematica code:
+
+1. Use := (SetDelayed) for function definitions and = (Set) for variable assignment.
+2. Prefer functional style (Map, Select, Fold) over explicit loops.
+3. Press F1 or put your cursor on any function and press F1 to open built-in documentation.
+4. Use ?FunctionName in a code cell to get a quick description.
+5. Wrap slow computations in Timing[] or AbsoluteTiming[] to measure performance.
+6. Use Manipulate[] to make interactive demos with sliders.
+
+Suggested next topics to explore:
+\[Bullet] Manipulate & Dynamic (interactive controls)
+\[Bullet] Association (Mathematica's dictionary / key-value structure)
+\[Bullet] Regular expressions with StringMatchQ and StringCases
+\[Bullet] Machine learning with Classify and Predict
+\[Bullet] Data import with Import["file.csv"]
+\
+\>", "Text",
+ Background->RGBColor[0.95, 1.0, 0.95]],
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{"Sin", "[", 
+      RowBox[{"a", " ", "x"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "0", ",", 
+       RowBox[{"2", " ", "Pi"}]}], "}"}], ",", 
+     RowBox[{"PlotRange", "->", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "1"}], ",", "1"}], "}"}]}]}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"a", ",", "1", ",", "10"}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[69]:="]
+
+}, WindowSize->{1100, 800}, 
+ WindowMargins->{{Automatic, Automatic}, {Automatic, Automatic}},
+ FrontEndVersion->"13.0 for Mac OS X x86 (64-bit) (December 2, 2021)",
+ StyleDefinitions->"Default.nb",
+ ExpressionUUID->"intro-mathematica-notebook-v1"
+]
